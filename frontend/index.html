@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semantic Search Engine — Find Files by Meaning</title>
+  <meta name="description" content="AI-powered local file system search that understands natural language. Find files by meaning, not just filename." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="13" cy="13" r="8" stroke="url(#g1)" stroke-width="2.5"/>
+          <line x1="19" y1="19" x2="28" y2="28" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="13" cy="13" r="3" fill="url(#g1)" opacity="0.6"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">Semantic<span class="logo-accent">Search</span></span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-ghost" id="indexBtn" onclick="openIndexModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7-7 7 7"/>
+        </svg>
+        Index Directory
+      </button>
+      <button class="btn-ghost" id="statusBtn" onclick="loadStatus()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+        Status
+      </button>
+      <button class="btn-danger" id="clearBtn" onclick="openClearModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6M14 11v6"/>
+          <path d="M9 6V4h6v2"/>
+        </svg>
+        Clear Index
+      </button>
+    </div>
+  </header>
+
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-badge">AI-Powered • Offline • Private</div>
+      <h1 class="hero-title">Search Files by <span class="gradient-text">Meaning</span></h1>
+      <p class="hero-subtitle">
+        Describe what you're looking for in plain English. Our semantic engine understands 
+        context, not just keywords.
+      </p>
+
+      <div class="search-container">
+        <div class="search-bar" id="searchBar">
+          <div class="search-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="e.g. quarterly budget report, machine learning notes, invoice..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="search-btn" id="searchButton" onclick="performSearch()">
+            <span class="btn-text">Search</span>
+            <div class="btn-loader hidden" id="btnLoader"></div>
+          </button>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-toggle" onclick="toggleFilters()" id="filterToggle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            Filters
+          </button>
+
+          <div class="filter-chips" id="filterChips">
+            <select class="filter-chip" id="extFilter">
+              <option value="">All Types</option>
+              <option value=".pdf">PDF</option>
+              <option value=".docx">Word</option>
+              <option value=".pptx">PowerPoint</option>
+              <option value=".xlsx">Excel</option>
+              <option value=".txt">Text</option>
+              <option value=".md">Markdown</option>
+              <option value=".py">Python</option>
+              <option value=".js">JavaScript</option>
+            </select>
+
+            <input type="date" class="filter-chip" id="dateFrom" title="Modified after" />
+            <span class="filter-sep">→</span>
+            <input type="date" class="filter-chip" id="dateTo" title="Modified before" />
+
+            <div class="filter-path-wrap">
+              <input
+                type="text"
+                class="filter-chip filter-path"
+                id="dirScope"
+                placeholder="📁 Directory scope..."
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-queries" id="exampleQueries">
+        <span class="example-label">Try:</span>
+        <button class="example-chip" onclick="setQuery('quarterly budget analysis')">quarterly budget analysis</button>
+        <button class="example-chip" onclick="setQuery('machine learning research paper')">machine learning paper</button>
+        <button class="example-chip" onclick="setQuery('meeting notes from last week')">meeting notes</button>
+        <button class="example-chip" onclick="setQuery('invoice payment receipt')">invoice payment</button>
+      </div>
+    </section>
+
+    <section class="results-section hidden" id="resultsSection">
+      <div class="results-header">
+        <div class="results-meta" id="resultsMeta"></div>
+        <div class="results-sort">
+          <span class="expanded-query-badge" id="expandedBadge"></span>
+        </div>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+    </section>
+
+    <section class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">🔍</div>
+      <h3>No results found</h3>
+      <p>Try different keywords, expand your query, or index more directories.</p>
+    </section>
+
+    <section class="stats-panel hidden" id="statsPanel">
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay hidden" id="indexModal" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Index a Directory</h2>
+        <button class="modal-close" onclick="closeIndexModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Directory Path</label>
+          <input
+            type="text"
+            id="indexPath"
+            class="form-input"
+            placeholder="/Users/yourname/Documents"
+          />
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="forceReindex" />
+          <span class="checkbox-custom"></span>
+          Force re-index all files
+        </label>
+        <div class="progress-wrap hidden" id="progressWrap">
+          <div class="progress-label" id="progressLabel">Indexing…</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-stats" id="progressStats"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeIndexModal()">Cancel</button>
+        <button class="btn-primary" id="startIndexBtn" onclick="startIndexing()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Start Indexing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="previewModal" onclick="closePreviewModal(event)">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="previewTitle">File Preview</h2>
+        <button class="modal-close" onclick="closePreviewModalDirect()">✕</button>
+      </div>
+      <div class="modal-body">
+        <pre class="preview-text" id="previewText"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Index Confirmation Modal -->
+  <div class="modal-overlay hidden" id="clearModal" onclick="closeClearModal(event)">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 style="color:#f87171">⚠️ Clear Entire Index?</h2>
+        <button class="modal-close" onclick="closeClearModalDirect()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary);line-height:1.6">
+          This will permanently delete <strong style="color:var(--text-primary)">all indexed files, vectors, and metadata</strong> from the database.
+          <br/><br/>
+          You will need to re-index your directories to search again.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeClearModalDirect()">Cancel</button>
+        <button class="btn-primary" id="confirmClearBtn"
+          style="background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 0 20px rgba(239,68,68,0.3)"
+          onclick="confirmClearIndex()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          </svg>
+          Yes, Clear Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

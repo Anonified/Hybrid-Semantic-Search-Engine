@@ -1,0 +1,80 @@
+# ── Python ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+wheels/
+*.whl
+MANIFEST
+
+# ── Virtual Environments ───────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ── Environment Variables ──────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Index Data (large, machine-specific) ──────────────────────────
+data/
+# Uncomment below if you want to commit the folder structure but not contents:
+# !data/.gitkeep
+
+# ── HuggingFace model cache ────────────────────────────────────────
+.cache/
+
+# ── NLTK data ─────────────────────────────────────────────────────
+nltk_data/
+
+# ── Testing ───────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+
+# ── Type checking ─────────────────────────────────────────────────
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# ── Jupyter ───────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── macOS ─────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ── IDE / Editors ─────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ── Logs ──────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── OS ────────────────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini

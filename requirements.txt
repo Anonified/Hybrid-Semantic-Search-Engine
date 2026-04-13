@@ -1,0 +1,42 @@
+# Core ML / Embeddings
+sentence-transformers>=2.7.0
+torch>=2.0.0
+
+# Vector Database
+chromadb>=0.5.0
+
+# File Parsing
+PyMuPDF>=1.24.0
+python-docx>=1.1.0
+python-pptx>=0.6.23
+openpyxl>=3.1.2
+pytesseract>=0.3.10
+Pillow>=10.0.0
+
+# BM25
+rank-bm25>=0.2.2
+
+# NLP / Query Expansion
+nltk>=3.8.1
+
+# Database
+# sqlite3 is built-in to Python
+
+# API
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# CLI
+typer>=0.12.3
+rich>=13.7.0
+
+# Filesystem Monitoring
+watchdog>=4.0.0
+
+# Utilities
+tqdm>=4.66.0
+python-magic>=0.4.27
+aiofiles>=23.2.1
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
