@@ -38,8 +38,8 @@ Unlike `grep` or Spotlight that match exact words, this engine understands **sem
 ### 1. Install
 
 ```bash
-git clone https://github.com/your-username/semantic-search-engine
-cd semantic-search-engine
+git clone https://github.com/Anonified/Hybrid-Semantic-Search-Engine
+cd Hybrid-Semantic-Search-Engine
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -137,7 +137,7 @@ python -m cli clear
 
 ---
 
-## 🏗 Architecture
+##  Architecture
 
 ```
 semantic-search-engine/
